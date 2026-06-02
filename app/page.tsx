@@ -935,6 +935,7 @@ export default function Home() {
                 <a href="#how">How it works</a>
                 <a href="#integrations">Integrations</a>
                 <a href="#">Pricing</a>
+                <a href="/brand">Brand identity</a>
               </div>
               <div className="foot__col">
                 <h5>Company</h5>
