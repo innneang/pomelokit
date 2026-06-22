@@ -24,5 +24,8 @@ yarn-error.log*
 # vercel
 .vercel
 
+# claude code local preview config
+.claude/
+
 # typescript
 *.tsbuildinfo

@@ -46,12 +46,14 @@ export default function LegalChrome({
   intro,
   toc,
   children,
+  eyebrow = "Legal",
 }: {
   title: string;
-  updated: string;
+  updated?: string;
   intro: string;
   toc: TocItem[];
   children: React.ReactNode;
+  eyebrow?: string;
 }) {
   return (
     <>
@@ -77,10 +79,12 @@ export default function LegalChrome({
           <article className="legal-doc">
             <header className="legal-hero">
               <span className="legal-eyebrow">
-                <span className="dot" /> Legal
+                <span className="dot" /> {eyebrow}
               </span>
               <h1>{title}</h1>
-              <p className="legal-meta">Last updated: {updated}</p>
+              {updated && (
+                <p className="legal-meta">Last updated: {updated}</p>
+              )}
               <p className="legal-intro">{intro}</p>
             </header>
 
@@ -112,6 +116,7 @@ export default function LegalChrome({
             <span className="legal-foot-links">
               <Link href="/privacy">Privacy</Link>
               <Link href="/terms">Terms</Link>
+              <Link href="/support">Support</Link>
               <Link href="/">Home</Link>
             </span>
           </div>

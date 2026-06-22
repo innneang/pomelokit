@@ -942,13 +942,13 @@ export default function Home() {
                 <a href="#">About</a>
                 <a href="#">Blog</a>
                 <a href="#">Careers</a>
-                <a href="#">Contact</a>
+                <a href="/support">Support</a>
               </div>
               <div className="foot__col">
                 <h5>Legal</h5>
                 <a href="/privacy">Privacy</a>
                 <a href="/terms">Terms</a>
-                <a href="#">Security</a>
+                <a href="/support">Support</a>
               </div>
             </div>
           </div>
