@@ -1,14 +1,21 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import DeviceIcon from "./_components/DeviceIcon";
 
 type CSSVars = React.CSSProperties & Record<`--${string}`, string | number>;
+
+const APP_STORE_URL = "https://apps.apple.com/us/app/pomelokit-ai-meeting-notes/id6784565256";
+const platforms = [
+  { id: "ios", name: "iPhone & iPad", system: "iOS & iPadOS", description: "Your next great idea, captured on the go.", action: "Download for iOS", color: "var(--pink)", button: "" },
+  { id: "macos", name: "Mac", system: "macOS", description: "A little less note-taking at your desk.", action: "Download for macOS", color: "var(--yellow)", button: "btn--yellow" },
+  { id: "watchos", name: "Apple Watch", system: "watchOS", description: "A tap on your wrist. A thought worth keeping.", action: "Get for watchOS", color: "var(--green)", button: "btn--ghost" },
+] as const;
 
 export default function Home() {
   const navRef = useRef<HTMLElement | null>(null);
   const heroWaveRef = useRef<HTMLDivElement | null>(null);
   const featWaveRef = useRef<HTMLDivElement | null>(null);
-  const howWaveRef = useRef<HTMLDivElement | null>(null);
   const recTimeRef = useRef<HTMLSpanElement | null>(null);
   const transcriptRef = useRef<HTMLDivElement | null>(null);
 
@@ -43,7 +50,6 @@ export default function Home() {
     }
     buildWave(heroWaveRef.current, 38);
     buildWave(featWaveRef.current, 30);
-    buildWave(howWaveRef.current, 9, { height: "20%" });
   }, []);
 
   useEffect(() => {
@@ -306,8 +312,8 @@ export default function Home() {
             <a className="nav__signin" href="#">
               Sign in
             </a>
-            <a className="btn" href="#cta">
-              Try PomeloKit
+            <a className="btn" href="#download">
+              Download app
             </a>
           </div>
         </div>
@@ -357,13 +363,16 @@ export default function Home() {
                 ready before you hang up.
               </p>
               <div className="hero__cta reveal in d2">
-                <a className="btn btn--lg" href="#cta">
-                  Try PomeloKit — it&apos;s free
+                <a className="btn btn--lg" href="#download">
+                  Download PomeloKit
                 </a>
                 <a className="btn btn--ghost btn--lg" href="#how">
                   ▷ &nbsp;See how it works
                 </a>
               </div>
+              <p className="hero__platforms reveal in d2">
+                Free to start <span aria-hidden="true">·</span> iOS, macOS &amp; watchOS
+              </p>
               <div className="hero__trust reveal in d3">
                 <div className="avatars">
                   <span
@@ -495,80 +504,55 @@ export default function Home() {
                 in three squeezes
               </h2>
               <p>
-                No bots to babysit, no transcripts to clean up. Drop PomeloKit
-                into your call and walk away with everything that matters.
+                Tap record, stay in the conversation, and leave with the
+                words, decisions, and next steps that matter.
               </p>
             </div>
 
-            <div className="steps">
-              <div
-                className="step reveal"
-                style={{ "--c": "var(--pink)" } as CSSVars}
-              >
-                <div className="step__no">1</div>
-                <div className="step__viz">
-                  <div className="viz-plug">
-                    <div className="b">
-                      <span style={{ fontSize: "22px" }}>🎥</span>
-                    </div>
-                    <div className="b">
-                      <span style={{ fontSize: "22px" }}>📞</span>
-                    </div>
-                    <div className="b">
-                      <span style={{ fontSize: "22px" }}>🎙️</span>
-                    </div>
+            <ol className="steps">
+              <li className="step" style={{ "--c": "var(--pink)" } as CSSVars}>
+                <div className="step__header"><span className="step__no">01</span><span>CAPTURE</span></div>
+                <div className="step__viz" aria-label="Example recording screen">
+                  <div className="step-preview">
+                    <div className="step-preview__bar"><span className="preview-dot" /> New recording</div>
+                    <strong>Monday catch-up</strong>
+                    <div className="preview-record"><span className="preview-record__button" aria-hidden="true">●</span><span>Ready when you are<small>Just tap record</small></span></div>
+                    <div className="preview-devices"><DeviceIcon device="ios" /><DeviceIcon device="macos" /><DeviceIcon device="watchos" /><span>Pick your device</span></div>
                   </div>
                 </div>
-                <h3>Drop it in</h3>
-                <p>
-                  Connect Zoom, Meet, or Teams — or just hit record on your
-                  phone. PomeloKit quietly joins the conversation.
-                </p>
-                <span className="step__tag">Works on any call</span>
-              </div>
-
-              <div
-                className="step reveal d1"
-                style={{ "--c": "var(--green)" } as CSSVars}
-              >
-                <div className="step__no">2</div>
-                <div className="step__viz">
-                  <div
-                    className="viz-record"
-                    id="howWave"
-                    ref={howWaveRef}
-                  ></div>
-                </div>
-                <h3>We listen</h3>
-                <p>
-                  Live transcription with speaker labels in 30+ languages. Zero
-                  scribbling, zero &ldquo;wait, who said that?&rdquo;
-                </p>
-                <span className="step__tag">Real-time &amp; accurate</span>
-              </div>
-
-              <div
-                className="step reveal d2"
-                style={{ "--c": "var(--yellow-ink)" } as CSSVars}
-              >
-                <div className="step__no">3</div>
-                <div className="step__viz">
-                  <div className="viz-doc">
-                    <div className="ln" style={{ width: "80%" }}></div>
-                    <div className="ln c"></div>
-                    <div className="ln" style={{ width: "90%" }}></div>
-                    <div className="ln" style={{ width: "55%" }}></div>
-                    <div className="ln c" style={{ width: "40%" }}></div>
+                <h3>Tap record</h3>
+                <p>Open PomeloKit on your iPhone, Mac, or Apple Watch and record your call, catch-up, or next bright idea.</p>
+                <span className="step__tag">One tap to get going</span>
+              </li>
+              <li className="step" style={{ "--c": "var(--green)" } as CSSVars}>
+                <div className="step__header"><span className="step__no">02</span><span>TRANSCRIBE</span></div>
+                <div className="step__viz" aria-label="Example transcript with speaker labels">
+                  <div className="step-preview">
+                    <div className="step-preview__bar"><span className="preview-dot" /> Your conversation, in words</div>
+                    <div className="preview-wave" aria-hidden="true">{[12, 23, 16, 30, 20, 36, 25, 16, 29, 38, 22, 31, 15, 25, 12].map((height, index) => <i key={index} style={{ height }} />)}</div>
+                    <div className="preview-line"><b>Ana</b><span>Let&apos;s launch on the 14th.</span></div>
+                    <div className="preview-line"><b>Jordan</b><span>I&apos;ll get the press kit ready.</span></div>
                   </div>
                 </div>
-                <h3>You ship</h3>
-                <p>
-                  The second you hang up, get a crisp summary, every decision,
-                  and action items assigned to the right people.
-                </p>
-                <span className="step__tag">Ready before you stand up</span>
-              </div>
-            </div>
+                <h3>Be in the moment</h3>
+                <p>Put the notebook down. After recording, PomeloKit turns your conversation into a transcript with speaker labels.</p>
+                <span className="step__tag">30+ languages, less scribbling</span>
+              </li>
+              <li className="step" style={{ "--c": "var(--yellow)" } as CSSVars}>
+                <div className="step__header"><span className="step__no">03</span><span>TAKE IT FORWARD</span></div>
+                <div className="step__viz" aria-label="Example summary with a decision and action item">
+                  <div className="step-preview">
+                    <div className="step-preview__bar"><span className="preview-dot" /> The juicy bits</div>
+                    <strong>Monday catch-up</strong>
+                    <div className="preview-summary"><span>DECISION</span><b>Launch on the 14th</b></div>
+                    <div className="preview-task"><span aria-hidden="true">✓</span><span>Prepare the press kit<small>Jordan · Next step</small></span></div>
+                  </div>
+                </div>
+                <h3>Leave with a plan</h3>
+                <p>Get a clear summary, key decisions, and action items with owners. Share the recap and keep things moving.</p>
+                <span className="step__tag">Ready to share</span>
+              </li>
+            </ol>
           </div>
         </section>
 
@@ -851,59 +835,31 @@ export default function Home() {
           </div>
         </section>
 
-        {/* FINAL CTA */}
-        <section className="section" id="cta" style={{ paddingTop: 0 }}>
-          <div className="wrap">
-            <div className="cta reveal">
-              <div
-                className="blob blob--1"
-                style={{ top: "-80px", right: "-40px" }}
-              ></div>
-              <div
-                className="blob blob--3"
-                style={{ bottom: "-100px", left: "-40px" }}
-              ></div>
-              <span
-                className="eyebrow"
-                style={{
-                  background: "rgba(255,255,255,.12)",
-                  boxShadow: "none",
-                  color: "#fff",
-                }}
-              >
-                <span className="dot"></span> Free to start · No card needed
-              </span>
-              <h2 style={{ marginTop: "20px" }}>
-                Ready to squeeze more
-                <br />
-                out of every meeting?
-              </h2>
-              <p>
-                Join thousands of teams who let PomeloKit handle the notes — so
-                they can handle the room.
-              </p>
-              <div className="cta__cta">
-                <a className="btn btn--yellow btn--lg" href="#">
-                  Try PomeloKit free
-                </a>
-                <a
-                  className="btn btn--ghost btn--lg"
-                  href="#"
-                  style={{
-                    background: "rgba(255,255,255,.10)",
-                    color: "#fff",
-                    boxShadow: "inset 0 0 0 2px rgba(255,255,255,.22)",
-                  }}
-                >
-                  Book a 15-min demo
-                </a>
+        {/* DOWNLOAD */}
+        <section className="section download" id="download" aria-labelledby="download-title" style={{ paddingTop: 0 }}>
+          <div className="wrap" id="cta">
+            <div className="cta">
+              <div className="download__intro">
+                <span className="eyebrow"><span className="dot" /> A little PomeloKit, everywhere</span>
+                <h2 id="download-title">Your meetings.<br />Your favorite devices.</h2>
+                <p>On your desk, in your pocket, or on your wrist. Pick your device and squeeze more out of every conversation.</p>
               </div>
-              <p className="cta__fine">
-                10 free meetings every month · Cancel anytime
-              </p>
-              <svg className="cta__mascot">
-                <use href="#pomi" />
-              </svg>
+              <div className="downloads">
+                {platforms.map((platform) => (
+                  <article className="download-card" key={platform.id} style={{ "--c": platform.color } as CSSVars}>
+                    <div className="download-card__top"><span className="download-card__icon"><DeviceIcon device={platform.id} /></span><span className="download-card__system">{platform.system}</span></div>
+                    <h3>{platform.name}</h3>
+                    <p>{platform.description}</p>
+                    <a className={`btn ${platform.button}`} href={APP_STORE_URL} aria-label={`${platform.action} on the App Store`}>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4" /></svg>
+                      {platform.action}
+                    </a>
+                    <span className="download-card__store">Available on the App Store</span>
+                  </article>
+                ))}
+              </div>
+              <p className="cta__fine">Free to start · In-app purchases available</p>
+              <p className="download__watch-note">For Apple Watch, open the App Store on your watch and search for PomeloKit, or use the link above.</p>
             </div>
           </div>
         </section>
@@ -935,20 +891,13 @@ export default function Home() {
                 <a href="#how">How it works</a>
                 <a href="#integrations">Integrations</a>
                 <a href="#">Pricing</a>
+                <a href="#download">Download app</a>
                 <a href="/brand">Brand identity</a>
-              </div>
-              <div className="foot__col">
-                <h5>Company</h5>
-                <a href="#">About</a>
-                <a href="#">Blog</a>
-                <a href="#">Careers</a>
-                <a href="/support">Support</a>
               </div>
               <div className="foot__col">
                 <h5>Legal</h5>
                 <a href="/privacy">Privacy</a>
                 <a href="/terms">Terms</a>
-                <a href="/support">Support</a>
               </div>
             </div>
           </div>

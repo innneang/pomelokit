@@ -116,7 +116,6 @@ export default function LegalChrome({
             <span className="legal-foot-links">
               <Link href="/privacy">Privacy</Link>
               <Link href="/terms">Terms</Link>
-              <Link href="/support">Support</Link>
               <Link href="/">Home</Link>
             </span>
           </div>
